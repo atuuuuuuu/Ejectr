@@ -16,6 +16,8 @@ struct EjectrApp: App {
         }
     }
 
+    @NSApplicationDelegateAdaptor private var delegate: AppDelegate
+
     var body: some Scene {
         MenuBarExtra {
             Panel(ejector: .shared)
@@ -23,6 +25,34 @@ struct EjectrApp: App {
             Image(systemName: "eject.fill").accessibilityLabel("Ejectr")
         }
         .menuBarExtraStyle(.window)
+    }
+}
+
+/// Opening Ejectr again (Spotlight, Finder, Launchpad) shows the same panel in a window, for menu bars so full that
+/// the icon is hidden behind the notch. `--window` does the same at launch.
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var window: NSWindow?
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        if CommandLine.arguments.contains("--window") { showWindow() }
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        showWindow()
+        return true
+    }
+
+    @MainActor private func showWindow() {
+        if window == nil {
+            let w = NSWindow(contentViewController: NSHostingController(rootView: Panel(ejector: .shared)))
+            w.title = "Ejectr"
+            w.styleMask = [.titled, .closable]
+            w.isReleasedWhenClosed = false
+            w.center()
+            window = w
+        }
+        NSApp.activate()
+        window?.makeKeyAndOrderFront(nil)
     }
 }
 
@@ -50,7 +80,7 @@ private struct Panel: View {
                 Toggle("Launch at Login", isOn: Binding(get: { ejector.launchAtLogin }, set: { ejector.launchAtLogin = $0 }))
                     .toggleStyle(.checkbox)
                 Spacer()
-                Button("Quit") { NSApp.terminate(nil) }.keyboardShortcut("q")
+                Button("Quit Ejectr") { NSApp.terminate(nil) }.keyboardShortcut("q")
             }
             .font(.callout)
         }
@@ -115,7 +145,7 @@ private struct DriveRow: View {
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 4)
                 switch holder.action {
-                case .quit: Button("Quit") { Task { await ejector.resolve(holder, on: drive) } }.controlSize(.small)
+                case .quit: Button("Quit \(holder.name)") { Task { await ejector.resolve(holder, on: drive) } }.controlSize(.small)
                 case .stop: Button("Stop") { Task { await ejector.resolve(holder, on: drive) } }.controlSize(.small)
                 case .none: EmptyView()
                 }
@@ -125,7 +155,8 @@ private struct DriveRow: View {
             Button("Try Again") { Task { await ejector.eject(drive) } }
             Spacer()
             Button("Eject Anyway…", role: .destructive) { confirmForce = true }
-                .foregroundStyle(.red)
+                .tint(.red)
+                .buttonStyle(.borderedProminent)
         }
         .controlSize(.small)
         .confirmationDialog("Eject \(drive.name) anyway?", isPresented: $confirmForce) {
