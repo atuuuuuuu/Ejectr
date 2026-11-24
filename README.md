@@ -6,7 +6,7 @@
 [![Swift](https://img.shields.io/badge/Swift-SwiftUI-45B0FF?logo=swift&logoColor=white)](#build-from-source)
 [![License: MIT](https://img.shields.io/badge/license-MIT-544DED)](LICENSE)
 
-[How it works](#how-it-works) · [Build](#build-from-source) · [Command line](#command-line) · [Limits](#limits)
+**[Download](https://github.com/atuuuuuuu/Ejectr/releases/latest)** · [How it works](#how-it-works) · [Build](#build-from-source) · [Command line](#command-line) · [Limits](#limits)
 
 </div>
 
@@ -24,6 +24,21 @@ Quit the app from the list and Ejectr ejects the drive for you as soon as the ap
 is writing to the drive, **Eject Anyway** force-unmounts it (after asking first).
 
 Free, open source, offline. No account, no analytics, no admin password.
+
+<div align="center">
+  <img src="assets/demo.gif" alt="Ejectr lists a drive called USB. Eject is refused, and Ejectr shows: QuickTime Player has holiday.mov open, with a Quit button. After Quit, the drive ejects and Ejectr says USB is safe to unplug." width="100%">
+  <br><sub>A real recording of Ejectr 1.0. The clicks are sent by <a href="marketing/video/make.sh">a script</a>, which also cuts this video.</sub>
+</div>
+
+## Install
+
+1. Download `Ejectr-macOS.zip` from the [latest release](https://github.com/atuuuuuuu/Ejectr/releases/latest) and unzip it.
+2. Move Ejectr to Applications and open it.
+3. macOS will say it can't check the app for malware (it isn't notarized yet). Open **System Settings → Privacy & Security**,
+   scroll down and click **Open Anyway**.
+
+Ejectr lives in the menu bar. If your menu bar is too full to show it, open Ejectr again from Spotlight and the
+same panel appears in a window.
 
 ## How it works
 

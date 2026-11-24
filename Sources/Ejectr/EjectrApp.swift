@@ -44,7 +44,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @MainActor private func showWindow() {
         if window == nil {
-            let w = NSWindow(contentViewController: NSHostingController(rootView: Panel(ejector: .shared)))
+            let w = NSWindow(contentViewController: NSHostingController(rootView: Panel(ejector: .shared)
+                // Recording mode (--window): a steady size while holders come and go, so the take never shows what's behind.
+                .frame(minHeight: CommandLine.arguments.contains("--window") ? 222 : nil, alignment: .top)))
             w.title = "Ejectr"
             w.styleMask = [.titled, .closable]
             w.isReleasedWhenClosed = false
@@ -145,7 +147,7 @@ private struct DriveRow: View {
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 4)
                 switch holder.action {
-                case .quit: Button("Quit \(holder.name)") { Task { await ejector.resolve(holder, on: drive) } }.controlSize(.small)
+                case .quit: Button("Quit") { Task { await ejector.resolve(holder, on: drive) } }.controlSize(.small)
                 case .stop: Button("Stop") { Task { await ejector.resolve(holder, on: drive) } }.controlSize(.small)
                 case .none: EmptyView()
                 }

@@ -1,0 +1,6 @@
+node_modules/
+raw/
+remotion/public/*.mov
+remotion/public/*.wav
+remotion/public/*.json
+out/ejectr-demo.gif

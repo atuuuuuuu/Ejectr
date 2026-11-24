@@ -1,0 +1,19 @@
+{
+  "name": "ejectr-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Showcase ../out/ejectr-showcase.mp4",
+    "thumb": "remotion still Thumbnail ../out/ejectr-thumbnail.png"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.539",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remotion": "4.0.539"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
+  }
+}
