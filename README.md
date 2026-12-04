@@ -89,5 +89,13 @@ macOS 14 Sonoma or newer, on Apple silicon or Intel.
 
 ## License
 
-MIT. Made by atu. I also made [Convrt](https://github.com/atuuuuuuu/Convrt) (hold Shift while dragging a file to
-convert it) and [Scrollr](https://github.com/atuuuuuuu/Scrollr) (reverse your mouse without flipping your trackpad).
+MIT. Made by atu.
+
+## More by atu
+
+- [Convrt](https://github.com/atuuuuuuu/Convrt): hold Shift while dragging a file to convert it (HEIC to JPG, MOV to MP4, images to PDF). macOS.
+- [Wheelie](https://github.com/atuuuuuuu/Wheelie): reverse your mouse wheel and keep your trackpad natural. macOS.
+- [Crispwall](https://github.com/atuuuuuuu/crispwall): make any picture a sharp wallpaper for your exact screen.
+- [Hookline](https://github.com/atuuuuuuu/hookline): see the parts of every song on Spotify's progress bar and loop any part.
+- [Unpacked](https://github.com/atuuuuuuu/unpacked): explore your Spotify, Instagram and YouTube data exports in the browser.
+- [Humanizer](https://github.com/atuuuuuuu/humanizer): find the sentences that read machine-made and rewrite only those.
